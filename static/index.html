@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniPocket SNAP 5.2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-robot"></i> MiniPocket SNAP
+            </div>
+            <div class="model-select">
+                <label for="modelSelect"><i class="fa-solid fa-layer-group"></i> Text LoRA</label>
+                <select id="modelSelect">
+                    <option value="base">Base Model</option>
+                    <option value="lora">Self-Cognition LoRA</option>
+                </select>
+            </div>
+            <button class="new-chat-btn" onclick="startNewChat()"><i class="fa-solid fa-plus"></i> New Chat</button>
+            <div class="history-list" id="historyList">
+                <!-- History items will be added here -->
+            </div>
+            <div class="settings">
+                <div class="setting-header">
+                    <i class="fa-solid fa-sliders"></i> Image Settings
+                </div>
+                <div class="setting-item vertical">
+                    <div class="setting-label">
+                        <span>Img2Img Strength</span>
+                        <span class="setting-hint">Controls how much the input image is changed</span>
+                    </div>
+                    <div class="slider-row">
+                        <input type="range" id="strengthSlider" min="0" max="1" step="0.05" value="0.75" oninput="updateStrengthValue(this.value)">
+                        <span class="slider-value" id="strengthValue">0.75</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-screen" id="welcomeScreen">
+                    <h1>MiniPocket SNAP 5.2</h1>
+                    <p>Your Multimodal AI Assistant</p>
+                    <div class="capabilities">
+                        <div class="cap-card" onclick="document.getElementById('userInput').focus()"><i class="fa-solid fa-pen-nib"></i> Text Generation</div>
+                        <div class="cap-card" onclick="setMode('image');document.getElementById('userInput').focus()"><i class="fa-solid fa-image"></i> Image Creation</div>
+                        <div class="cap-card" onclick="document.getElementById('fileInput').click()"><i class="fa-solid fa-eye"></i> Visual Understanding</div>
+                        <div class="cap-card" onclick="document.getElementById('fileInput').click()"><i class="fa-solid fa-file-alt"></i> Document Analysis</div>
+                    </div>
+                </div>
+                <!-- Chat messages will appear here -->
+            </div>
+            <div class="input-area">
+                <div class="mode-selector">
+                    <span class="mode-option active" onclick="setMode('chat')" id="modeChat"><i class="fa-solid fa-wand-magic-sparkles"></i> Auto</span>
+                    <span class="mode-option" onclick="setMode('image')" id="modeImage"><i class="fa-solid fa-image"></i> Image Gen</span>
+                </div>
+                <div class="style-toolbar">
+                    <div class="style-label"><i class="fa-solid fa-palette"></i> Styles</div>
+                    <div class="style-chips" id="styleChips">
+                        <button class="style-chip active" data-style="arknights" onclick="setStyle('arknights')">Arknights</button>
+                        <button class="style-chip" data-style="impressionism" onclick="setStyle('impressionism')">Impressionism</button>
+                        <button class="style-chip" data-style="none" onclick="setStyle('none')">Clean</button>
+                    </div>
+                </div>
+                <div class="preview-area" id="previewArea"></div>
+                <div class="input-box">
+                    <button class="attach-btn" onclick="document.getElementById('fileInput').click()">
+                        <i class="fa-solid fa-paperclip"></i>
+                    </button>
+                    <input type="file" id="fileInput" multiple style="display: none" onchange="handleFiles(this.files)">
+                    <textarea id="userInput" placeholder="Send a message..." rows="1" oninput="autoResize(this)"></textarea>
+                    <button class="send-btn" onclick="sendMessage()">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="footer-text">MiniPocket SNAP can make mistakes. Consider checking important information.</div>
+            </div>
+        </div>
+    </div>
+    <div id="imageModal" class="modal" onclick="closeImageModal()">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
